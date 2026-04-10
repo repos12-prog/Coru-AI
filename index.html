@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My AI Chat</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        #chat {
+            width: 500px;
+            height: 600px;
+            margin: auto;
+            border: 1px solid #333;
+            padding: 10px;
+            overflow-y: auto;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        input {
+            width: 400px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔥 My AI Chat</h1>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type your message..." />
+<button onclick="send()">Send</button>
+
+<script>
+function send() {
+    let input = document.getElementById("msg");
+    let chat = document.getElementById("chat");
+
+    if (!input.value) return;
+
+    chat.innerHTML += "<div>You: " + input.value + "</div>";
+    input.value = "";
+
+    chat.innerHTML += "<div>AI: (no server connected yet)</div>";
+
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
